@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>blink-182 | quem falou isso</title>
+  <link rel="stylesheet" href="quem-falou.css" />
+</head>
+<body>
+  <main class="quote-page">
+    <div class="top-actions">
+      <button class="small-btn" id="backBtn" type="button">voltar</button>
+      <button class="small-btn" id="musicToggle" type="button">play</button>
+    </div>
+
+    <header class="quote-header">
+      <p class="mini-title">quem falou isso</p>
+      <h1 class="main-title">blink-182</h1>
+    </header>
+
+    <section class="scoreboard">
+      <div class="score-box">
+        <span class="label">pontos</span>
+        <strong id="score">0</strong>
+      </div>
+
+      <div class="score-box">
+        <span class="label">frase</span>
+        <strong><span id="currentQuote">1</span>/<span id="totalQuotes">0</span></strong>
+      </div>
+    </section>
+
+    <section class="quote-card" id="quoteCard">
+      <p class="quote-text" id="quoteText">carregando frase...</p>
+
+      <div class="heads" id="headsContainer">
+        <button class="head-btn" data-person="mark" type="button">
+          <img src="./assets/mark.png" alt="Mark" />
+          <span>mark</span>
+        </button>
+
+        <button class="head-btn" data-person="travis" type="button">
+          <img src="./assets/travis.png" alt="Travis" />
+          <span>travis</span>
+        </button>
+
+        <button class="head-btn" data-person="tom" type="button">
+          <img src="./assets/tom.png" alt="Tom" />
+          <span>tom</span>
+        </button>
+      </div>
+
+      <p class="feedback" id="feedback"></p>
+
+      <button class="next-btn hidden" id="nextBtn" type="button">proxima</button>
+    </section>
+
+    <section class="result-card hidden" id="resultCard">
+      <h2>fim de jogo</h2>
+      <p class="final-score">voce fez <span id="finalScore">0</span></p>
+      <p class="final-message" id="finalMessage"></p>
+      <button class="restart-btn" id="restartBtn" type="button">jogar de novo</button>
+    </section>
+  </main>
+
+  <audio id="bgMusic" src="./assets/musica4.mp3" loop></audio>
+
+  <script src="quem-falou.js"></script>
+</body>
+</html>

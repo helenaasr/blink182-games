@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>blink-182 | forca</title>
+  <link rel="stylesheet" href="forca.css" />
+</head>
+<body>
+  <main class="hangman-page">
+    <div class="top-actions">
+      <button class="small-btn" id="backBtn" type="button">voltar</button>
+      <button class="small-btn" id="musicToggle" type="button">play</button>
+    </div>
+
+    <header class="hangman-header">
+      <p class="mini-title">forca de musicas</p>
+  
+    </header>
+
+    <section class="scoreboard">
+      <div class="score-box">
+        <span class="label">vidas</span>
+        <strong id="livesCount">6</strong>
+      </div>
+
+      <div class="score-box">
+        <span class="label">acertos</span>
+        <strong id="winsCount">0</strong>
+      </div>
+    </section>
+
+    <section class="game-card">
+      <div class="hint-box">
+        <span class="hint-label">album</span>
+        <strong id="hintText">carregando</strong>
+      </div>
+
+      <div class="hangman-drawing">
+        <div class="gallows">
+          <span class="part base"></span>
+          <span class="part pole"></span>
+          <span class="part top"></span>
+          <span class="part rope"></span>
+
+          <span class="body-part head hidden-part"></span>
+          <span class="body-part torso hidden-part"></span>
+          <span class="body-part arm-left hidden-part"></span>
+          <span class="body-part arm-right hidden-part"></span>
+          <span class="body-part leg-left hidden-part"></span>
+          <span class="body-part leg-right hidden-part"></span>
+        </div>
+      </div>
+
+      <div class="word" id="wordContainer"></div>
+
+      <div class="guess-box">
+        <input
+          type="text"
+          id="guessInput"
+          class="guess-input"
+          placeholder="chute a musica inteira"
+          autocomplete="off"
+        />
+        <button class="guess-btn" id="guessBtn" type="button">chutar</button>
+      </div>
+
+      <p class="used-letters">
+        letras usadas: <span id="usedLetters">nenhuma</span>
+      </p>
+
+      <p class="feedback" id="feedback"></p>
+
+      <button class="next-btn hidden" id="nextBtn" type="button">proxima musica</button>
+    </section>
+
+    <section class="keyboard" id="keyboard"></section>
+  </main>
+
+  <audio id="bgMusic" src="./assets/musica3.mp3" loop></audio>
+
+  <script src="forca.js"></script>
+</body>
+</html>

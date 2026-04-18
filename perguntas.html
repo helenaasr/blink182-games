@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>blink-182 | perguntas</title>
+  <link rel="stylesheet" href="perguntas.css" />
+</head>
+<body>
+  <main class="quiz-page">
+    <div class="top-actions">
+      <button class="small-btn" id="backBtn" type="button">voltar</button>
+      <button class="small-btn" id="musicToggle" type="button">play</button>
+    </div>
+
+    <header class="quiz-header">
+      <p class="mini-title">jogo de perguntas</p>
+      <h1 class="main-title">blink-182</h1>
+    </header>
+
+    <section class="scoreboard">
+      <div class="score-box">
+        <span class="label">pontos</span>
+        <strong id="score">0</strong>
+      </div>
+
+      <div class="score-box">
+        <span class="label">pergunta</span>
+        <strong><span id="currentQuestion">1</span>/<span id="totalQuestions">0</span></strong>
+      </div>
+    </section>
+
+    <section class="quiz-card" id="quizCard">
+      <div class="question-top">
+        <span class="difficulty-tag" id="difficultyTag">facil</span>
+        <span class="round-tag" id="roundTag">round facil</span>
+      </div>
+
+      <p class="question" id="questionText">carregando pergunta...</p>
+
+      <div class="answers" id="answersContainer"></div>
+
+      <p class="feedback" id="feedback"></p>
+
+      <button class="next-btn hidden" id="nextBtn" type="button">proxima</button>
+    </section>
+
+    <section class="result-card hidden" id="resultCard">
+      <h2>fim de jogo</h2>
+      <p class="final-score">voce fez <span id="finalScore">0</span></p>
+      <p class="final-message" id="finalMessage"></p>
+      <button class="restart-btn" id="restartBtn" type="button">jogar de novo</button>
+    </section>
+  </main>
+
+  <audio id="bgMusic" src="./assets/musica2.mp3" loop></audio>
+
+  <script src="perguntas.js"></script>
+</body>
+</html>

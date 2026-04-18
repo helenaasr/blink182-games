@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blink-182 | Nina</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="home">
+    <div class="player">
+      <button class="player-btn" id="musicToggle" type="button" aria-label="Tocar ou pausar música">
+        play
+      </button>
+    </div>
+
+    <section class="hero">
+      <p class="eyebrow">jogando com...</p>
+      <h1 class="title">blink-182</h1>
+    </section>
+
+    <section class="faces">
+      <img src="./assets/mark.png" alt="Mark" class="face face-mark" />
+      <img src="./assets/tom.png" alt="Tom" class="face face-tom" />
+      <img src="./assets/travis.png" alt="Travis" class="face face-travis" />
+    </section>
+
+    <nav class="menu">
+      <button class="menu-btn" type="button" onclick="window.location.href='perguntas.html'">Jogo de perguntas</button>
+      <button class="menu-btn" type="button" onclick="window.location.href='forca.html'">Forca de musicas</button>
+      <button class="menu-btn" type="button" onclick="window.location.href='quem-falou.html'">Quem falou isso?</button>
+    </nav>
+  </main>
+
+  <audio id="bgMusic" src="./assets/musica.mp3" loop></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

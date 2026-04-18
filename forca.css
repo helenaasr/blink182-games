@@ -1,0 +1,432 @@
+@font-face {
+  font-family: "Adrip";
+  src: url("./assets/adrip1.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GraffitiCity";
+  src: url("./assets/Jimmy\ Collins\ Demo\ Version.otf") format("opentype");
+  font-display: swap;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  background: #a9a9a9;
+  color: #111;
+  font-family: "GraffitiCity", sans-serif;
+  overflow-x: hidden;
+}
+
+button,
+input {
+  border: none;
+  outline: none;
+  font-family: "GraffitiCity", sans-serif;
+}
+
+.hangman-page {
+  min-height: 100vh;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 14px 16px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.top-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.small-btn {
+  min-width: 68px;
+  height: 32px;
+  border: 2px solid #111;
+  border-radius: 999px;
+  background: #f5f5f5;
+  color: #111;
+  font-size: 0.82rem;
+  box-shadow: 3px 3px 0 #111;
+  cursor: pointer;
+}
+
+.small-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #111;
+}
+
+.hangman-header {
+  text-align: center;
+  padding-top: 4px;
+}
+
+.mini-title {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.main-title {
+  font-family: "Adrip", sans-serif;
+  font-size: clamp(4.6rem, 18vw, 6.5rem);
+  line-height: 0.86;
+}
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.score-box {
+  background: #f3f3f3;
+  border: 3px solid #111;
+  border-radius: 28px;
+  box-shadow: 6px 6px 0 #111;
+  padding: 14px 12px;
+  text-align: center;
+}
+
+.label {
+  display: block;
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+.score-box strong {
+  font-size: 1.7rem;
+}
+
+.game-card {
+  background: #f3f3f3;
+  border: 3px solid #111;
+  border-radius: 34px;
+  box-shadow: 8px 8px 0 #111;
+  padding: 20px 16px 18px;
+}
+
+.hint-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.hint-label {
+  font-size: 1rem;
+}
+
+.hint-box strong {
+  font-size: 1.15rem;
+}
+
+.hangman-drawing {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+
+.gallows {
+  position: relative;
+  width: 170px;
+  height: 190px;
+}
+.part,
+.body-part {
+  position: absolute;
+  display: block;
+  background: #111;
+}
+
+.base {
+  width: 100px;
+  height: 5px;
+  left: 10px;
+  bottom: 0;
+  border-radius: 999px;
+}
+
+
+.pole {
+  width: 5px;
+  height: 145px;
+  left: 24px;
+  bottom: 0;
+  border-radius: 999px;
+}
+
+.top {
+  width: 86px;
+  height: 5px;
+  left: 24px;
+  top: 0;
+  border-radius: 999px;
+}
+
+.rope {
+  width: 3px;
+  height: 22px;
+  left: 108px;
+  top: 0;
+  border-radius: 999px;
+}
+
+
+.head {
+  width: 28px;
+  height: 28px;
+  left: 95px;
+  top: 20px;
+  background: transparent;
+  border: 4px solid #111;
+  border-radius: 50%;
+}
+
+.torso {
+  width: 4px;
+  height: 40px;
+  left: 107px;
+  top: 48px;
+  border-radius: 999px;
+}
+
+.arm-left {
+  width: 24px;
+  height: 4px;
+  left: 87px;
+  top: 62px;
+  transform: rotate(-35deg);
+  border-radius: 999px;
+}
+
+.arm-right {
+  width: 24px;
+  height: 4px;
+  left: 107px;
+  top: 62px;
+  transform: rotate(35deg);
+  border-radius: 999px;
+}
+
+.leg-left {
+  width: 24px;
+  height: 4px;
+  left: 88px;
+  top: 92px;
+  transform: rotate(35deg);
+  border-radius: 999px;
+}
+
+.leg-right {
+  width: 24px;
+  height: 4px;
+  left: 106px;
+  top: 92px;
+  transform: rotate(-35deg);
+  border-radius: 999px;
+}
+
+.hidden-part {
+  opacity: 0;
+}
+
+.show-part {
+  opacity: 1;
+}
+
+.word {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 6px;
+  margin-bottom: 18px;
+  min-height: 70px;
+}
+
+.letter-slot,
+.space-slot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 24px;
+  height: 42px;
+  font-size: 1.5rem;
+}
+
+.letter-slot {
+  border-bottom: 4px solid #111;
+}
+
+.space-slot {
+  min-width: 14px;
+}
+
+.guess-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.guess-input {
+  flex: 1;
+  min-width: 0;
+  height: 56px;
+  padding: 0 16px;
+  border: 3px solid #111;
+  border-radius: 999px;
+  background: #fff;
+  color: #111;
+  font-size: 1rem;
+  box-shadow: 6px 6px 0 #111;
+}
+
+.guess-input::placeholder {
+  color: #555;
+}
+
+.guess-btn {
+  min-width: 98px;
+  height: 56px;
+  padding: 0 16px;
+  border: 3px solid #111;
+  border-radius: 999px;
+  background: #111;
+  color: #f5f5f5;
+  font-size: 1rem;
+  box-shadow: 6px 6px 0 #000;
+  cursor: pointer;
+}
+
+.guess-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 #000;
+}
+
+.used-letters {
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  margin-bottom: 10px;
+  word-break: break-word;
+}
+
+.feedback {
+  min-height: 30px;
+  text-align: center;
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+}
+
+.next-btn {
+  width: 100%;
+  min-height: 74px;
+  border: 3px solid #111;
+  border-radius: 999px;
+  background: #111;
+  color: #f5f5f5;
+  font-size: 1.15rem;
+  box-shadow: 7px 7px 0 #000;
+  cursor: pointer;
+}
+
+.next-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0 #000;
+}
+
+.keyboard {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+}
+
+.key-btn {
+  min-height: 48px;
+  border: 3px solid #111;
+  border-radius: 16px;
+  background: #f3f3f3;
+  color: #111;
+  font-size: 1rem;
+  box-shadow: 5px 5px 0 #111;
+  cursor: pointer;
+}
+
+.key-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 #111;
+}
+
+.key-btn.used {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.key-btn.hit {
+  background: #c9f3c5;
+  opacity: 1;
+}
+
+.key-btn.miss {
+  background: #f6c3c3;
+  opacity: 1;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 380px) {
+  .hangman-page {
+    padding: 12px 14px 24px;
+    gap: 16px;
+  }
+
+  .mini-title {
+    font-size: 1.34rem;
+  }
+
+  .main-title {
+    font-size: clamp(4.1rem, 17vw, 5.7rem);
+  }
+
+  .guess-box {
+    flex-direction: column;
+  }
+
+  .guess-btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .keyboard {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+  }
+
+  .key-btn {
+    min-height: 44px;
+    font-size: 0.95rem;
+  }
+
+  .letter-slot,
+  .space-slot {
+    font-size: 1.32rem;
+  }
+}
